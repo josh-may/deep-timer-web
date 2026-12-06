@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#202124"><meta name="description" content="A countdown timer for focused work.">
+  <title>Deep Timer</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='26' fill='%232b303e' stroke='%23b4c5ff' stroke-width='4'/%3E%3Cpath d='M32 16v17l12 7' fill='none' stroke='%23b4c5ff' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css"><script type="module" src="/app.js"></script>
+</head>
+<body>
+  <main>
+    <section class="timer-card" aria-label="Timer">
+      <div class="clock-area"><svg class="progress-ring" viewBox="0 0 360 360" aria-hidden="true"><circle class="ring-track" cx="180" cy="180" r="170"/><circle id="ring" cx="180" cy="180" r="170"/></svg><div class="clock-center"><button id="time-display" aria-label="Set timer duration">1:00:00</button></div></div>
+      <div id="presets" class="presets" aria-label="Quick timer durations"><button data-minutes="30">30 min</button><button data-minutes="60" class="selected">60 min</button><button data-minutes="90">90 min</button><button data-minutes="120">120 min</button><button id="custom-button">Custom</button></div>
+      <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+    </section>
+  </main>
+  <dialog id="duration-dialog"><form id="duration-form"><h2>Custom timer</h2><div class="duration-inputs"><label>Hours<input id="hours" type="number" min="0" max="99" value="1" required></label><span>:</span><label>Minutes<input id="minutes" type="number" min="0" max="59" value="0" required></label><span>:</span><label>Seconds<input id="seconds" type="number" min="0" max="59" value="0" required></label></div><p id="duration-error" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel-button">Cancel</button><button class="primary" type="submit">Start timer</button></div></form></dialog>
+</body></html>
